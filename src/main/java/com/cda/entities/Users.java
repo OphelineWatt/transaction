@@ -1,6 +1,7 @@
 package com.cda.entities;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,7 +12,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,6 +24,7 @@ public class Users {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_user")
     private Integer idUser;
 
     @Column(nullable = false, length = 100)
@@ -35,8 +36,9 @@ public class Users {
     @Column(nullable = false, length = 255)
     private String password;
 
-    private Boolean active;
+    private Boolean active = true;
 
+    @Column(name = "created_at")
     private Timestamp createdAt;
 
     //EAGER permet de charger les users en meme temps que les roles
@@ -45,9 +47,6 @@ public class Users {
     private Roles role;
 
     @OneToMany(mappedBy = "user", targetEntity = Transactions.class, fetch=FetchType.LAZY)
-    private Transactions transactions;
+    private List<Transactions> transactions;
 
-        
-
-    
 }
